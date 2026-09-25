@@ -1,6 +1,6 @@
 # Spatial Filtering Image Processing Demo
 
-![Week 1 demo screenshot](../Illustrations/Week01.png)
+![Week 1 demo screenshot](../Week01/Week01.png)
 
 This project is a small teaching application designed for digital image processing students. It demonstrates common spatial filtering techniques for images:
 
