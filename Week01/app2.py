@@ -5,6 +5,12 @@ import cv2
 import numpy as np
 from PIL import Image
 
+# -------------------------------------------------------------------
+# 2026-10-03
+# Copy from Eyad Week 1 Task To Include New Operations:
+# Geometric Operations
+# -------------------------------------------------------------------
+
 
 # -------------------------------------------------------------------
 # CM4126 Week 1 - Introduction to Digital Image Processing
@@ -48,6 +54,23 @@ def to_grayscale(image):
     if len(image.shape) == 2:
         return image
     return cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
+
+
+def get_original_shape(image):
+    """Return the dimensions needed to restore an image's original spatial shape."""
+    return image.shape
+
+
+def reshape_to_original_shape(image, original_shape):
+    """Resize an image to the original height and width while preserving its channels."""
+    if len(original_shape) < 2 or original_shape[0] <= 0 or original_shape[1] <= 0:
+        raise ValueError("Original shape must include positive height and width.")
+
+    height, width = original_shape[:2]
+    resized = cv2.resize(image, (width, height), interpolation=cv2.INTER_LINEAR)
+    if image.ndim == 3 and image.shape[2] == 1 and resized.ndim == 2:
+        resized = resized[:, :, np.newaxis]
+    return resized
 
 
 def sharpen_image(image):
@@ -140,6 +163,8 @@ def apply_operation(image, operation_name, kernel_size, sub_option, nth_root_val
             normalized = image.astype(np.float32) / 255.0
             transformed = np.power(normalized, 1.0 / nth_root_value)
             return np.clip(255.0 * transformed, 0, 255).astype(np.uint8)
+
+            
 
     raise ValueError(f"Unsupported operation: {operation_name}")
 
