@@ -12,9 +12,9 @@ import cv2
 
 st.set_page_config(page_title="Computer Vision Stream", layout="centered")
 st.title("Webcam Live Feed")
-st.write("Click **START** below, or use the **Select Device** dropdown to choose between your cameras.")
+st.write("Click **Start** below, or use the **Select Device** dropdown to choose between your cameras.")
 
-# Define a processor class where your MSc Computer Vision logic will live
+# Define processor class where CV logic will live
 class VideoProcessor(VideoProcessorBase):
     def recv(self, frame: av.VideoFrame) -> av.VideoFrame:
         # 1. Convert WebRTC frame to an OpenCV BGR numpy array
